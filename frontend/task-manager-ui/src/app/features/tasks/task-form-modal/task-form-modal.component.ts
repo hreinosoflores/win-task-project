@@ -10,7 +10,7 @@ import { EstadoTarea, TaskItem } from '../../../core/models/task.model';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './task-form-modal.component.html',
-  styleUrls: ['./task-form-modal.component.css']
+  styleUrls: ['./task-form-modal.component.css'],
 })
 export class TaskFormModalComponent implements OnInit {
   private fb = inject(FormBuilder);
@@ -29,7 +29,7 @@ export class TaskFormModalComponent implements OnInit {
     { value: EstadoTarea.Pendiente, label: 'Pendiente' },
     { value: EstadoTarea.EnProgreso, label: 'En Progreso' },
     { value: EstadoTarea.Completada, label: 'Completada' },
-    { value: EstadoTarea.Cancelada, label: 'Cancelada' }
+    { value: EstadoTarea.Cancelada, label: 'Cancelada' },
   ];
 
   ngOnInit(): void {
@@ -44,10 +44,19 @@ export class TaskFormModalComponent implements OnInit {
     this.taskForm = this.fb.group({
       titulo: [this.taskToEdit?.titulo ?? '', [Validators.required, Validators.maxLength(150)]],
       descripcion: [this.taskToEdit?.descripcion ?? '', [Validators.maxLength(1000)]],
-      fechaInicio: [this.taskToEdit ? this.formatDateForInput(this.taskToEdit.fechaInicio) : defaultStart, [Validators.required]],
-      fechaCierre: [this.taskToEdit ? this.formatDateForInput(this.taskToEdit.fechaCierre) : defaultEnd, [Validators.required]],
-      categoriaId: [this.taskToEdit?.categoriaId ?? (this.categoryService.categories()[0]?.id ?? 1), [Validators.required]],
-      estado: [this.taskToEdit?.estado ?? EstadoTarea.Pendiente, [Validators.required]]
+      fechaInicio: [
+        this.taskToEdit ? this.formatDateForInput(this.taskToEdit.fechaInicio) : defaultStart,
+        [Validators.required],
+      ],
+      fechaCierre: [
+        this.taskToEdit ? this.formatDateForInput(this.taskToEdit.fechaCierre) : defaultEnd,
+        [Validators.required],
+      ],
+      categoriaId: [
+        this.taskToEdit?.categoriaId ?? this.categoryService.categories()[0]?.id ?? 1,
+        [Validators.required],
+      ],
+      estado: [this.taskToEdit?.estado ?? EstadoTarea.Pendiente, [Validators.required]],
     });
   }
 
@@ -77,7 +86,7 @@ export class TaskFormModalComponent implements OnInit {
       fechaInicio: new Date(formVal.fechaInicio).toISOString(),
       fechaCierre: new Date(formVal.fechaCierre).toISOString(),
       categoriaId: Number(formVal.categoriaId),
-      estado: Number(formVal.estado)
+      estado: Number(formVal.estado),
     };
 
     if (this.taskToEdit) {
@@ -89,7 +98,7 @@ export class TaskFormModalComponent implements OnInit {
         error: err => {
           this.isLoading.set(false);
           this.errorMessage.set(err.message);
-        }
+        },
       });
     } else {
       this.taskService.create(payload).subscribe({
@@ -100,7 +109,7 @@ export class TaskFormModalComponent implements OnInit {
         error: err => {
           this.isLoading.set(false);
           this.errorMessage.set(err.message);
-        }
+        },
       });
     }
   }

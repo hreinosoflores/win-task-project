@@ -19,9 +19,14 @@
           class="form-control"
           placeholder="ejemplo@rimac.com"
         />
-        <div *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid" class="error-text">
+        <div
+          *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid"
+          class="error-text"
+        >
           <span *ngIf="loginForm.get('email')?.hasError('required')">El correo es requerido.</span>
-          <span *ngIf="loginForm.get('email')?.hasError('email')">Formato de correo no válido.</span>
+          <span *ngIf="loginForm.get('email')?.hasError('email')"
+            >Formato de correo no válido.</span
+          >
         </div>
       </div>
 
@@ -34,8 +39,13 @@
           class="form-control"
           placeholder="••••••••"
         />
-        <div *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid" class="error-text">
-          <span *ngIf="loginForm.get('password')?.hasError('required')">La contraseña es requerida.</span>
+        <div
+          *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid"
+          class="error-text"
+        >
+          <span *ngIf="loginForm.get('password')?.hasError('required')"
+            >La contraseña es requerida.</span
+          >
           <span *ngIf="loginForm.get('password')?.hasError('minlength')">Mínimo 6 caracteres.</span>
         </div>
       </div>

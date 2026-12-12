@@ -11,7 +11,7 @@ import { TaskFormModalComponent } from './task-form-modal/task-form-modal.compon
   standalone: true,
   imports: [CommonModule, FormsModule, TaskFormModalComponent],
   templateUrl: './tasks-list.component.html',
-  styleUrls: ['./tasks-list.component.css']
+  styleUrls: ['./tasks-list.component.css'],
 })
 export class TasksListComponent implements OnInit {
   taskService = inject(TaskService);
@@ -34,7 +34,7 @@ export class TasksListComponent implements OnInit {
 
   loadTasks(): void {
     this.taskService.loadAll().subscribe({
-      error: err => this.errorMessage.set(err.message)
+      error: err => this.errorMessage.set(err.message),
     });
   }
 
@@ -46,7 +46,7 @@ export class TasksListComponent implements OnInit {
 
   onFilterStatus(event: Event): void {
     const val = (event.target as HTMLSelectElement).value;
-    const status = val === '' ? null : Number(val) as EstadoTarea;
+    const status = val === '' ? null : (Number(val) as EstadoTarea);
     this.taskService.selectedStatusFilter.set(status);
   }
 
@@ -73,7 +73,7 @@ export class TasksListComponent implements OnInit {
   onDeleteTask(id: number): void {
     if (confirm('¿Estás seguro de que deseas eliminar esta tarea?')) {
       this.taskService.delete(id).subscribe({
-        error: err => alert(err.message || 'Error al eliminar la tarea.')
+        error: err => alert(err.message || 'Error al eliminar la tarea.'),
       });
     }
   }

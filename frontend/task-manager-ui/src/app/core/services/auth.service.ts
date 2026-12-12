@@ -4,7 +4,7 @@ import { Observable, tap } from 'rxjs';
 import { AuthResponse, LoginRequest, RegisterRequest, User } from '../models/user.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AuthService {
   private readonly apiUrl = 'http://localhost:5000/api/auth';
@@ -18,15 +18,15 @@ export class AuthService {
   constructor(private http: HttpClient) {}
 
   register(request: RegisterRequest): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.apiUrl}/register`, request).pipe(
-      tap(res => this.handleAuthSuccess(res))
-    );
+    return this.http
+      .post<AuthResponse>(`${this.apiUrl}/register`, request)
+      .pipe(tap(res => this.handleAuthSuccess(res)));
   }
 
   login(request: LoginRequest): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.apiUrl}/login`, request).pipe(
-      tap(res => this.handleAuthSuccess(res))
-    );
+    return this.http
+      .post<AuthResponse>(`${this.apiUrl}/login`, request)
+      .pipe(tap(res => this.handleAuthSuccess(res)));
   }
 
   logout(): void {

@@ -10,7 +10,7 @@ describe('TaskService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
-      providers: [TaskService]
+      providers: [TaskService],
     });
     service = TestBed.inject(TaskService);
     httpMock = TestBed.inject(HttpTestingController);
@@ -32,7 +32,7 @@ describe('TaskService', () => {
         estadoDescripcion: 'Pendiente',
         categoriaId: 1,
         usuarioId: 1,
-        createdAt: new Date().toISOString()
+        createdAt: new Date().toISOString(),
       },
       {
         id: 2,
@@ -44,7 +44,7 @@ describe('TaskService', () => {
         estadoDescripcion: 'EnProgreso',
         categoriaId: 1,
         usuarioId: 1,
-        createdAt: new Date().toISOString()
+        createdAt: new Date().toISOString(),
       },
       {
         id: 3,
@@ -56,8 +56,8 @@ describe('TaskService', () => {
         estadoDescripcion: 'Completada',
         categoriaId: 2,
         usuarioId: 1,
-        createdAt: new Date().toISOString()
-      }
+        createdAt: new Date().toISOString(),
+      },
     ];
 
     service.tasks.set(mockTasks);
@@ -76,7 +76,7 @@ describe('TaskService', () => {
       fechaInicio: new Date().toISOString(),
       fechaCierre: new Date().toISOString(),
       categoriaId: 1,
-      estado: EstadoTarea.Pendiente
+      estado: EstadoTarea.Pendiente,
     };
 
     const createdItem: TaskItem = {
@@ -85,7 +85,7 @@ describe('TaskService', () => {
       estado: EstadoTarea.Pendiente,
       estadoDescripcion: 'Pendiente',
       usuarioId: 1,
-      createdAt: new Date().toISOString()
+      createdAt: new Date().toISOString(),
     };
 
     service.create(newReq).subscribe(res => {

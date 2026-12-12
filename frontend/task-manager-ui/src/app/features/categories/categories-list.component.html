@@ -4,9 +4,7 @@
       <h1 class="page-title">Gestión de Categorías</h1>
       <p class="page-subtitle">Organiza tus tareas mediante categorías temáticas</p>
     </div>
-    <button (click)="openCreateModal()" class="btn btn-primary">
-      + Nueva Categoría
-    </button>
+    <button (click)="openCreateModal()" class="btn btn-primary">+ Nueva Categoría</button>
   </div>
 
   <div *ngIf="categoryService.isLoading()" class="loading-state">
@@ -26,12 +24,14 @@
       </thead>
       <tbody>
         <tr *ngFor="let cat of categoryService.categories()">
-          <td><strong>#{{ cat.id }}</strong></td>
+          <td>
+            <strong>#{{ cat.id }}</strong>
+          </td>
           <td>{{ cat.nombre }}</td>
           <td>
             <span class="badge badge-enprogreso">{{ cat.totalTasks ?? 0 }} tareas</span>
           </td>
-          <td>{{ cat.createdAt | date:'short' }}</td>
+          <td>{{ cat.createdAt | date: 'short' }}</td>
           <td class="text-right actions-cell">
             <button (click)="openEditModal(cat)" class="btn btn-secondary btn-sm">Editar</button>
             <button (click)="onDelete(cat.id)" class="btn btn-danger btn-sm">Eliminar</button>
@@ -66,9 +66,16 @@
             class="form-control"
             placeholder="Ej. Liquidaciones, Auditoría, SCTR"
           />
-          <div *ngIf="categoryForm.get('nombre')?.touched && categoryForm.get('nombre')?.invalid" class="error-text">
-            <span *ngIf="categoryForm.get('nombre')?.hasError('required')">El nombre es requerido.</span>
-            <span *ngIf="categoryForm.get('nombre')?.hasError('maxlength')">Máximo 80 caracteres.</span>
+          <div
+            *ngIf="categoryForm.get('nombre')?.touched && categoryForm.get('nombre')?.invalid"
+            class="error-text"
+          >
+            <span *ngIf="categoryForm.get('nombre')?.hasError('required')"
+              >El nombre es requerido.</span
+            >
+            <span *ngIf="categoryForm.get('nombre')?.hasError('maxlength')"
+              >Máximo 80 caracteres.</span
+            >
           </div>
         </div>
 

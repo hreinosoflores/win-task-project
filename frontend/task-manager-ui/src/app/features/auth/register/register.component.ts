@@ -9,7 +9,7 @@ import { AuthService } from '../../../core/services/auth.service';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterModule],
   templateUrl: './register.component.html',
-  styleUrls: ['../login/login.component.css']
+  styleUrls: ['../login/login.component.css'],
 })
 export class RegisterComponent {
   private fb = inject(FormBuilder);
@@ -19,7 +19,14 @@ export class RegisterComponent {
   registerForm: FormGroup = this.fb.group({
     nombre: ['', [Validators.required, Validators.maxLength(100)]],
     email: ['', [Validators.required, Validators.email]],
-    password: ['', [Validators.required, Validators.minLength(6), Validators.pattern('^(?=.*[A-Z])(?=.*[0-9]).*$')]]
+    password: [
+      '',
+      [
+        Validators.required,
+        Validators.minLength(6),
+        Validators.pattern('^(?=.*[A-Z])(?=.*[0-9]).*$'),
+      ],
+    ],
   });
 
   errorMessage = signal<string | null>(null);
@@ -42,7 +49,7 @@ export class RegisterComponent {
       error: (err: Error) => {
         this.isLoading.set(false);
         this.errorMessage.set(err.message || 'Error al registrar el usuario.');
-      }
+      },
     });
   }
 }

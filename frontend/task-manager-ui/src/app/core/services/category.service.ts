@@ -4,7 +4,7 @@ import { Observable, tap } from 'rxjs';
 import { Category, CreateCategoryRequest, UpdateCategoryRequest } from '../models/category.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class CategoryService {
   private readonly apiUrl = 'http://localhost:5000/api/categories';
@@ -22,7 +22,7 @@ export class CategoryService {
           this.categories.set(cats);
           this.isLoading.set(false);
         },
-        error: () => this.isLoading.set(false)
+        error: () => this.isLoading.set(false),
       })
     );
   }
@@ -42,9 +42,7 @@ export class CategoryService {
   update(id: number, request: UpdateCategoryRequest): Observable<Category> {
     return this.http.put<Category>(`${this.apiUrl}/${id}`, request).pipe(
       tap(updatedCat => {
-        this.categories.update(current =>
-          current.map(c => (c.id === id ? updatedCat : c))
-        );
+        this.categories.update(current => current.map(c => (c.id === id ? updatedCat : c)));
       })
     );
   }

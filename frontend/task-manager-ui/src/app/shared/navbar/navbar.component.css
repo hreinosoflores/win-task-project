@@ -51,13 +51,15 @@
   transition: all 0.2s;
 }
 
-.nav-item:hover, .nav-item.active {
+.nav-item:hover,
+.nav-item.active {
   color: #2563eb;
   background-color: #eff6ff;
   text-decoration: none;
 }
 
-.user-menu, .auth-buttons {
+.user-menu,
+.auth-buttons {
   display: flex;
   align-items: center;
   gap: 1rem;

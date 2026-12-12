@@ -5,9 +5,7 @@
       <h1 class="page-title">Gestor de Tareas</h1>
       <p class="page-subtitle">Supervisa, planifica y ejecuta tus actividades asignadas</p>
     </div>
-    <button (click)="openCreateModal()" class="btn btn-primary">
-      + Nueva Tarea
-    </button>
+    <button (click)="openCreateModal()" class="btn btn-primary">+ Nueva Tarea</button>
   </div>
 
   <!-- Métricas y Estadísticas Reactivas (Signals) -->
@@ -77,16 +75,18 @@
       <div class="task-dates">
         <div class="date-item">
           <span class="date-label">Inicio:</span>
-          <span class="date-val">{{ task.fechaInicio | date:'dd/MM/yyyy HH:mm' }}</span>
+          <span class="date-val">{{ task.fechaInicio | date: 'dd/MM/yyyy HH:mm' }}</span>
         </div>
         <div class="date-item">
           <span class="date-label">Cierre:</span>
-          <span class="date-val">{{ task.fechaCierre | date:'dd/MM/yyyy HH:mm' }}</span>
+          <span class="date-val">{{ task.fechaCierre | date: 'dd/MM/yyyy HH:mm' }}</span>
         </div>
       </div>
 
       <div class="task-footer">
-        <span class="task-user">Asignado: <strong>{{ task.usuarioNombre }}</strong></span>
+        <span class="task-user"
+          >Asignado: <strong>{{ task.usuarioNombre }}</strong></span
+        >
         <div class="task-actions">
           <button (click)="openEditModal(task)" class="btn btn-secondary btn-sm">Editar</button>
           <button (click)="onDeleteTask(task.id)" class="btn btn-danger btn-sm">Eliminar</button>
@@ -97,7 +97,9 @@
     <!-- Empty State -->
     <div class="card empty-card" *ngIf="taskService.filteredTasks().length === 0">
       <p>No se encontraron tareas con los filtros seleccionados.</p>
-      <button (click)="openCreateModal()" class="btn btn-primary btn-sm mt-3">+ Crear Primera Tarea</button>
+      <button (click)="openCreateModal()" class="btn btn-primary btn-sm mt-3">
+        + Crear Primera Tarea
+      </button>
     </div>
   </div>
 

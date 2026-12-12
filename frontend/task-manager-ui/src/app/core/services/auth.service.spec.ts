@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { AuthService } from './auth.service';
-import { AuthResponse, LoginRequest, RegisterRequest } from '../models/user.model';
+import { AuthResponse, LoginRequest } from '../models/user.model';
 
 describe('AuthService', () => {
   let service: AuthService;
@@ -10,7 +10,7 @@ describe('AuthService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
-      providers: [AuthService]
+      providers: [AuthService],
     });
     service = TestBed.inject(AuthService);
     httpMock = TestBed.inject(HttpTestingController);
@@ -30,8 +30,13 @@ describe('AuthService', () => {
     const mockRequest: LoginRequest = { email: 'admin@rimac.com', password: 'Password123!' };
     const mockResponse: AuthResponse = {
       token: 'mock-jwt-token-xyz',
-      usuario: { id: 1, nombre: 'Admin User', email: 'admin@rimac.com', createdAt: new Date().toISOString() },
-      expiresAt: new Date().toISOString()
+      usuario: {
+        id: 1,
+        nombre: 'Admin User',
+        email: 'admin@rimac.com',
+        createdAt: new Date().toISOString(),
+      },
+      expiresAt: new Date().toISOString(),
     };
 
     service.login(mockRequest).subscribe(res => {

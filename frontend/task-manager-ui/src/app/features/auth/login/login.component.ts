@@ -9,7 +9,7 @@ import { AuthService } from '../../../core/services/auth.service';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterModule],
   templateUrl: './login.component.html',
-  styleUrls: ['./login.component.css']
+  styleUrls: ['./login.component.css'],
 })
 export class LoginComponent {
   private fb = inject(FormBuilder);
@@ -18,7 +18,7 @@ export class LoginComponent {
 
   loginForm: FormGroup = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
-    password: ['', [Validators.required, Validators.minLength(6)]]
+    password: ['', [Validators.required, Validators.minLength(6)]],
   });
 
   errorMessage = signal<string | null>(null);
@@ -41,7 +41,7 @@ export class LoginComponent {
       error: (err: Error) => {
         this.isLoading.set(false);
         this.errorMessage.set(err.message || 'Error al iniciar sesión.');
-      }
+      },
     });
   }
 }

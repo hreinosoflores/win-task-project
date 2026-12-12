@@ -4,7 +4,7 @@ import { Observable, tap } from 'rxjs';
 import { CreateTaskRequest, EstadoTarea, TaskItem, UpdateTaskRequest } from '../models/task.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class TaskService {
   private readonly apiUrl = 'http://localhost:5000/api/tasks';
@@ -58,7 +58,7 @@ export class TaskService {
           this.tasks.set(items);
           this.isLoading.set(false);
         },
-        error: () => this.isLoading.set(false)
+        error: () => this.isLoading.set(false),
       })
     );
   }
@@ -78,9 +78,7 @@ export class TaskService {
   update(id: number, request: UpdateTaskRequest): Observable<TaskItem> {
     return this.http.put<TaskItem>(`${this.apiUrl}/${id}`, request).pipe(
       tap(updated => {
-        this.tasks.update(current =>
-          current.map(t => (t.id === id ? updated : t))
-        );
+        this.tasks.update(current => current.map(t => (t.id === id ? updated : t)));
       })
     );
   }

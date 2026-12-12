@@ -5,28 +5,34 @@ export const routes: Routes = [
   {
     path: '',
     redirectTo: 'tasks',
-    pathMatch: 'full'
+    pathMatch: 'full',
   },
   {
     path: 'auth/login',
-    loadComponent: () => import('./features/auth/login/login.component').then(m => m.LoginComponent)
+    loadComponent: () =>
+      import('./features/auth/login/login.component').then(m => m.LoginComponent),
   },
   {
     path: 'auth/register',
-    loadComponent: () => import('./features/auth/register/register.component').then(m => m.RegisterComponent)
+    loadComponent: () =>
+      import('./features/auth/register/register.component').then(m => m.RegisterComponent),
   },
   {
     path: 'tasks',
     canActivate: [authGuard],
-    loadComponent: () => import('./features/tasks/tasks-list.component').then(m => m.TasksListComponent)
+    loadComponent: () =>
+      import('./features/tasks/tasks-list.component').then(m => m.TasksListComponent),
   },
   {
     path: 'categories',
     canActivate: [authGuard],
-    loadComponent: () => import('./features/categories/categories-list.component').then(m => m.CategoriesListComponent)
+    loadComponent: () =>
+      import('./features/categories/categories-list.component').then(
+        m => m.CategoriesListComponent
+      ),
   },
   {
     path: '**',
-    redirectTo: 'tasks'
-  }
+    redirectTo: 'tasks',
+  },
 ];

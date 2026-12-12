@@ -9,14 +9,14 @@ import { Category } from '../../core/models/category.model';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './categories-list.component.html',
-  styleUrls: ['./categories-list.component.css']
+  styleUrls: ['./categories-list.component.css'],
 })
 export class CategoriesListComponent implements OnInit {
   categoryService = inject(CategoryService);
   private fb = inject(FormBuilder);
 
   categoryForm: FormGroup = this.fb.group({
-    nombre: ['', [Validators.required, Validators.maxLength(80)]]
+    nombre: ['', [Validators.required, Validators.maxLength(80)]],
   });
 
   editingCategory = signal<Category | null>(null);
@@ -29,7 +29,7 @@ export class CategoriesListComponent implements OnInit {
 
   loadCategories(): void {
     this.categoryService.loadAll().subscribe({
-      error: err => this.errorMessage.set(err.message)
+      error: err => this.errorMessage.set(err.message),
     });
   }
 
@@ -65,12 +65,12 @@ export class CategoriesListComponent implements OnInit {
     if (current) {
       this.categoryService.update(current.id, { nombre }).subscribe({
         next: () => this.closeModal(),
-        error: err => this.errorMessage.set(err.message)
+        error: err => this.errorMessage.set(err.message),
       });
     } else {
       this.categoryService.create({ nombre }).subscribe({
         next: () => this.closeModal(),
-        error: err => this.errorMessage.set(err.message)
+        error: err => this.errorMessage.set(err.message),
       });
     }
   }
@@ -78,7 +78,7 @@ export class CategoriesListComponent implements OnInit {
   onDelete(id: number): void {
     if (confirm('¿Estás seguro de que deseas eliminar esta categoría?')) {
       this.categoryService.delete(id).subscribe({
-        error: err => alert(err.message || 'No se pudo eliminar la categoría.')
+        error: err => alert(err.message || 'No se pudo eliminar la categoría.'),
       });
     }
   }

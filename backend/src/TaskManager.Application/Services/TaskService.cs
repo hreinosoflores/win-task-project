@@ -80,8 +80,7 @@ public class TaskService : ITaskService
             throw new EntityNotFoundException(nameof(Categoria), request.CategoriaId);
         }
 
-        int usuarioId = _currentUserService.UserId 
-            ?? throw new DomainException("Usuario no autenticado para crear la tarea.");
+        int usuarioId = _currentUserService.UserId ?? throw new DomainException("Usuario no autenticado para crear la tarea.");
 
         var usuario = await _usuarioRepository.GetByIdAsync(usuarioId, cancellationToken);
         if (usuario == null)

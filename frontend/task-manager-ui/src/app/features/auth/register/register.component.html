@@ -19,9 +19,16 @@
           class="form-control"
           placeholder="Juan Pérez"
         />
-        <div *ngIf="registerForm.get('nombre')?.touched && registerForm.get('nombre')?.invalid" class="error-text">
-          <span *ngIf="registerForm.get('nombre')?.hasError('required')">El nombre es requerido.</span>
-          <span *ngIf="registerForm.get('nombre')?.hasError('maxlength')">Máximo 100 caracteres.</span>
+        <div
+          *ngIf="registerForm.get('nombre')?.touched && registerForm.get('nombre')?.invalid"
+          class="error-text"
+        >
+          <span *ngIf="registerForm.get('nombre')?.hasError('required')"
+            >El nombre es requerido.</span
+          >
+          <span *ngIf="registerForm.get('nombre')?.hasError('maxlength')"
+            >Máximo 100 caracteres.</span
+          >
         </div>
       </div>
 
@@ -34,9 +41,16 @@
           class="form-control"
           placeholder="juan.perez@rimac.com"
         />
-        <div *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid" class="error-text">
-          <span *ngIf="registerForm.get('email')?.hasError('required')">El correo es requerido.</span>
-          <span *ngIf="registerForm.get('email')?.hasError('email')">Formato de correo no válido.</span>
+        <div
+          *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid"
+          class="error-text"
+        >
+          <span *ngIf="registerForm.get('email')?.hasError('required')"
+            >El correo es requerido.</span
+          >
+          <span *ngIf="registerForm.get('email')?.hasError('email')"
+            >Formato de correo no válido.</span
+          >
         </div>
       </div>
 
@@ -49,10 +63,19 @@
           class="form-control"
           placeholder="Al menos 6 carac., 1 mayúscula y 1 número"
         />
-        <div *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid" class="error-text">
-          <span *ngIf="registerForm.get('password')?.hasError('required')">La contraseña es requerida.</span>
-          <span *ngIf="registerForm.get('password')?.hasError('minlength')">Mínimo 6 caracteres.</span>
-          <span *ngIf="registerForm.get('password')?.hasError('pattern')">Debe contener al menos una mayúscula y un número.</span>
+        <div
+          *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid"
+          class="error-text"
+        >
+          <span *ngIf="registerForm.get('password')?.hasError('required')"
+            >La contraseña es requerida.</span
+          >
+          <span *ngIf="registerForm.get('password')?.hasError('minlength')"
+            >Mínimo 6 caracteres.</span
+          >
+          <span *ngIf="registerForm.get('password')?.hasError('pattern')"
+            >Debe contener al menos una mayúscula y un número.</span
+          >
         </div>
       </div>
 

@@ -19,8 +19,13 @@
           class="form-control"
           placeholder="Ej. Revisión de póliza de salud"
         />
-        <div *ngIf="taskForm.get('titulo')?.touched && taskForm.get('titulo')?.invalid" class="error-text">
-          <span *ngIf="taskForm.get('titulo')?.hasError('required')">El título es obligatorio.</span>
+        <div
+          *ngIf="taskForm.get('titulo')?.touched && taskForm.get('titulo')?.invalid"
+          class="error-text"
+        >
+          <span *ngIf="taskForm.get('titulo')?.hasError('required')"
+            >El título es obligatorio.</span
+          >
           <span *ngIf="taskForm.get('titulo')?.hasError('maxlength')">Máximo 150 caracteres.</span>
         </div>
       </div>
@@ -34,8 +39,13 @@
           rows="3"
           placeholder="Detalles sobre las acciones a realizar..."
         ></textarea>
-        <div *ngIf="taskForm.get('descripcion')?.touched && taskForm.get('descripcion')?.invalid" class="error-text">
-          <span *ngIf="taskForm.get('descripcion')?.hasError('maxlength')">Máximo 1000 caracteres.</span>
+        <div
+          *ngIf="taskForm.get('descripcion')?.touched && taskForm.get('descripcion')?.invalid"
+          class="error-text"
+        >
+          <span *ngIf="taskForm.get('descripcion')?.hasError('maxlength')"
+            >Máximo 1000 caracteres.</span
+          >
         </div>
       </div>
 
@@ -84,7 +94,7 @@
       <div class="modal-actions">
         <button type="button" (click)="onCancel()" class="btn btn-secondary">Cancelar</button>
         <button type="submit" class="btn btn-primary" [disabled]="isLoading()">
-          {{ isLoading() ? 'Guardando...' : (taskToEdit ? 'Actualizar' : 'Crear Tarea') }}
+          {{ isLoading() ? 'Guardando...' : taskToEdit ? 'Actualizar' : 'Crear Tarea' }}
         </button>
       </div>
     </form>

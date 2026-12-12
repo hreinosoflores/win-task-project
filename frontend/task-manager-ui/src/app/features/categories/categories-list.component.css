@@ -29,7 +29,8 @@
   font-size: 0.875rem;
 }
 
-.data-table th, .data-table td {
+.data-table th,
+.data-table td {
   padding: 1rem 1.25rem;
   border-bottom: 1px solid #f1f5f9;
 }
