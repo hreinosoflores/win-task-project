@@ -1,10 +1,23 @@
 .form-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
 }
 
 .col {
-  flex: 1;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.form-control {
+  min-width: 0;
+}
+
+input[type='datetime-local'].form-control {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .modal-header {
