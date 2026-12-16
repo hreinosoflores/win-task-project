@@ -55,6 +55,7 @@ export class TaskService {
     return this.http.get<TaskItem[]>(this.apiUrl, { params }).pipe(
       tap({
         next: items => {
+          items.forEach(task => this.normalizeTask(task));
           this.tasks.set(items);
           this.isLoading.set(false);
         },
@@ -64,12 +65,15 @@ export class TaskService {
   }
 
   getById(id: number): Observable<TaskItem> {
-    return this.http.get<TaskItem>(`${this.apiUrl}/${id}`);
+    return this.http.get<TaskItem>(`${this.apiUrl}/${id}`).pipe(
+      tap(task => this.normalizeTask(task))
+    );
   }
 
   create(request: CreateTaskRequest): Observable<TaskItem> {
     return this.http.post<TaskItem>(this.apiUrl, request).pipe(
       tap(created => {
+        this.normalizeTask(created);
         this.tasks.update(current => [created, ...current]);
       })
     );
@@ -78,9 +82,16 @@ export class TaskService {
   update(id: number, request: UpdateTaskRequest): Observable<TaskItem> {
     return this.http.put<TaskItem>(`${this.apiUrl}/${id}`, request).pipe(
       tap(updated => {
+        this.normalizeTask(updated);
         this.tasks.update(current => current.map(t => (t.id === id ? updated : t)));
       })
     );
+  }
+
+  private normalizeTask(task: TaskItem): void {
+    if (typeof task.estado === 'string') {
+      task.estado = EstadoTarea[task.estado as keyof typeof EstadoTarea] as EstadoTarea;
+    }
   }
 
   delete(id: number): Observable<void> {

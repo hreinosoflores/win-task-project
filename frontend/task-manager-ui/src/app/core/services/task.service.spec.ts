@@ -96,6 +96,7 @@ describe('TaskService', () => {
 
     const req = httpMock.expectOne('http://localhost:5000/api/tasks');
     expect(req.request.method).toBe('POST');
+    expect(req.request.body.estado).toBe(EstadoTarea.Pendiente);
     req.flush(createdItem);
   });
 });

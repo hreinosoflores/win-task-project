@@ -44,7 +44,8 @@ public class TaskServiceTests
             Descripcion: "Detalles DDD",
             FechaInicio: DateTime.UtcNow,
             FechaCierre: DateTime.UtcNow.AddDays(2),
-            CategoriaId: 1
+            CategoriaId: 1,
+            Estado: EstadoTarea.Completada
         );
 
         var categoria = new Categoria("Desarrollo");
@@ -62,7 +63,45 @@ public class TaskServiceTests
         // Assert
         result.Should().NotBeNull();
         result.Titulo.Should().Be("Documentar arquitectura");
+        result.Estado.Should().Be(EstadoTarea.Completada);
         _tareaRepoMock.Verify(t => t.AddAsync(It.IsAny<Tarea>(), default), Times.Once);
+        _unitOfWorkMock.Verify(u => u.SaveChangesAsync(default), Times.Once);
+    }
+
+    [Fact]
+    public async Task UpdateAsync_WithValidData_ShouldPersistSelectedState()
+    {
+        // Arrange
+        var existingTask = new Tarea(
+            titulo: "Tarea existente",
+            descripcion: "Desc",
+            fechaInicio: DateTime.UtcNow,
+            fechaCierre: DateTime.UtcNow.AddDays(2),
+            categoriaId: 1,
+            usuarioId: 5
+        );
+
+        _tareaRepoMock.Setup(r => r.GetByIdAsync(50, default)).ReturnsAsync(existingTask);
+        _currentUserMock.Setup(u => u.UserId).Returns(5);
+
+        var updateRequest = new UpdateTaskRequest(
+            Titulo: "Tarea actualizada",
+            Descripcion: "Modificada",
+            FechaInicio: DateTime.UtcNow,
+            FechaCierre: DateTime.UtcNow.AddDays(1),
+            CategoriaId: 1,
+            Estado: EstadoTarea.Cancelada
+        );
+
+        var service = CreateService();
+
+        // Act
+        var result = await service.UpdateAsync(50, updateRequest);
+
+        // Assert
+        result.Estado.Should().Be(EstadoTarea.Cancelada);
+        existingTask.Estado.Should().Be(EstadoTarea.Cancelada);
+        _tareaRepoMock.Verify(r => r.Update(existingTask), Times.Once);
         _unitOfWorkMock.Verify(u => u.SaveChangesAsync(default), Times.Once);
     }
 
