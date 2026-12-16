@@ -93,4 +93,8 @@
   .header-action .btn {
     align-self: flex-end;
   }
+
+  .actions-cell {
+    white-space: nowrap;
+  }
 }
