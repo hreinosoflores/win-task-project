@@ -52,22 +52,36 @@
       <div class="form-row">
         <div class="form-group col">
           <label class="form-label" for="fechaInicio">Fecha de Inicio *</label>
-          <input
-            id="fechaInicio"
-            type="datetime-local"
-            formControlName="fechaInicio"
-            class="form-control"
-          />
+          <div class="date-time-input">
+            <input
+              id="fechaInicio"
+              type="datetime-local"
+              lang="es-MX"
+              formControlName="fechaInicio"
+              class="form-control"
+              (click)="openDatePicker($event)"
+            />
+            <span class="date-time-display" aria-hidden="true">
+              {{ formatDateTimeForDisplay(taskForm.get('fechaInicio')?.value) }}
+            </span>
+          </div>
         </div>
 
         <div class="form-group col">
           <label class="form-label" for="fechaCierre">Fecha de Cierre *</label>
-          <input
-            id="fechaCierre"
-            type="datetime-local"
-            formControlName="fechaCierre"
-            class="form-control"
-          />
+          <div class="date-time-input">
+            <input
+              id="fechaCierre"
+              type="datetime-local"
+              lang="es-MX"
+              formControlName="fechaCierre"
+              class="form-control"
+              (click)="openDatePicker($event)"
+            />
+            <span class="date-time-display" aria-hidden="true">
+              {{ formatDateTimeForDisplay(taskForm.get('fechaCierre')?.value) }}
+            </span>
+          </div>
         </div>
       </div>
 
