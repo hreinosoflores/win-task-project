@@ -1,0 +1,36 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Frontend: Firefox",
+            "type": "firefox",
+            "request": "launch",
+            "url": "http://localhost:4200",
+            "webRoot": "${workspaceFolder}/frontend/task-manager-ui",
+            "preLaunchTask": "Frontend: npm start"
+        },
+        {
+            "name": "Backend: TaskManager.API",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "Backend: build",
+            "program": "${workspaceFolder}/backend/src/TaskManager.API/bin/Debug/net8.0/TaskManager.API.dll",
+            "cwd": "${workspaceFolder}/backend/src/TaskManager.API",
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development",
+                "ASPNETCORE_URLS": "http://localhost:5000"
+            },
+            "console": "integratedTerminal"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Full stack: Firefox + API",
+            "configurations": [
+                "Frontend: Firefox",
+                "Backend: TaskManager.API"
+            ],
+            "stopAll": true
+        }
+    ]
+}
