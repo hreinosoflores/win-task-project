@@ -171,3 +171,15 @@
 .mt-3 {
   margin-top: 0.75rem;
 }
+
+@media (max-width: 640px) {
+  .header-action {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .header-action .btn {
+    align-self: flex-end;
+  }
+}
