@@ -64,7 +64,7 @@
     <div class="card task-card" *ngFor="let task of taskService.filteredTasks()">
       <div class="task-card-header">
         <span class="badge" [ngClass]="getStatusClass(task.estado)">
-          {{ task.estadoDescripcion }}
+          {{ getStatusLabel(task.estado) }}
         </span>
         <span class="category-pill">{{ task.categoriaNombre }}</span>
       </div>

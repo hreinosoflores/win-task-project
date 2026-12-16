@@ -45,7 +45,7 @@ public class TaskServiceTests
             FechaInicio: DateTime.UtcNow,
             FechaCierre: DateTime.UtcNow.AddDays(2),
             CategoriaId: 1,
-            Estado: EstadoTarea.Completada
+            Estado: EstadoTarea.EnProgreso
         );
 
         var categoria = new Categoria("Desarrollo");
@@ -63,7 +63,8 @@ public class TaskServiceTests
         // Assert
         result.Should().NotBeNull();
         result.Titulo.Should().Be("Documentar arquitectura");
-        result.Estado.Should().Be(EstadoTarea.Completada);
+        result.Estado.Should().Be(EstadoTarea.EnProgreso);
+        result.EstadoDescripcion.Should().Be("En Progreso");
         _tareaRepoMock.Verify(t => t.AddAsync(It.IsAny<Tarea>(), default), Times.Once);
         _unitOfWorkMock.Verify(u => u.SaveChangesAsync(default), Times.Once);
     }

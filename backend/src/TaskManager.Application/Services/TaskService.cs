@@ -178,7 +178,7 @@ public class TaskService : ITaskService
             DateTime.SpecifyKind(t.FechaInicio, DateTimeKind.Utc),
             DateTime.SpecifyKind(t.FechaCierre, DateTimeKind.Utc),
             t.Estado,
-            t.Estado.ToString(),
+            GetEstadoDescripcion(t.Estado),
             t.CategoriaId,
             t.Categoria?.Nombre ?? "General",
             t.UsuarioId,
@@ -186,5 +186,17 @@ public class TaskService : ITaskService
             t.CreatedAt,
             t.UpdatedAt
         );
+    }
+
+    private static string GetEstadoDescripcion(EstadoTarea estado)
+    {
+        return estado switch
+        {
+            EstadoTarea.Pendiente => "Pendiente",
+            EstadoTarea.EnProgreso => "En Progreso",
+            EstadoTarea.Completada => "Completada",
+            EstadoTarea.Cancelada => "Cancelada",
+            _ => estado.ToString()
+        };
     }
 }

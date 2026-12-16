@@ -92,4 +92,19 @@ export class TasksListComponent implements OnInit {
         return '';
     }
   }
+
+  getStatusLabel(estado: EstadoTarea): string {
+    switch (estado) {
+      case EstadoTarea.Pendiente:
+        return 'Pendiente';
+      case EstadoTarea.EnProgreso:
+        return 'En Progreso';
+      case EstadoTarea.Completada:
+        return 'Completada';
+      case EstadoTarea.Cancelada:
+        return 'Cancelada';
+      default:
+        return '';
+    }
+  }
 }
