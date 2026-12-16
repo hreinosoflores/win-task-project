@@ -38,8 +38,8 @@ export class TaskFormModalComponent implements OnInit {
   }
 
   private initForm(): void {
-    const defaultStart = new Date().toISOString().substring(0, 16);
-    const defaultEnd = new Date(Date.now() + 86400000 * 2).toISOString().substring(0, 16);
+    const defaultStart = this.formatDateForInput(new Date().toISOString());
+    const defaultEnd = this.formatDateForInput(new Date(Date.now() + 86400000 * 2).toISOString());
 
     this.taskForm = this.fb.group({
       titulo: [this.taskToEdit?.titulo ?? '', [Validators.required, Validators.maxLength(150)]],

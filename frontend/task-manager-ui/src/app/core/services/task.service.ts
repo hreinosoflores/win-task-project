@@ -92,6 +92,13 @@ export class TaskService {
     if (typeof task.estado === 'string') {
       task.estado = EstadoTarea[task.estado as keyof typeof EstadoTarea] as EstadoTarea;
     }
+
+    task.fechaInicio = this.ensureUtc(task.fechaInicio);
+    task.fechaCierre = this.ensureUtc(task.fechaCierre);
+  }
+
+  private ensureUtc(date: string): string {
+    return /(?:Z|[+-]\d{2}:\d{2})$/i.test(date) ? date : `${date}Z`;
   }
 
   delete(id: number): Observable<void> {

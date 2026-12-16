@@ -206,4 +206,27 @@ public class TaskServiceTests
         result.Should().NotBeNull();
         _tareaRepoMock.Verify(r => r.GetAllAsync(7, null, null, default), Times.Once);
     }
+
+    [Fact]
+    public async Task GetAllAsync_ShouldReturnTaskDatesAsUtc()
+    {
+        // Arrange
+        var fechaInicio = new DateTime(2026, 12, 16, 21, 0, 0, DateTimeKind.Unspecified);
+        var fechaCierre = new DateTime(2026, 12, 18, 21, 0, 0, DateTimeKind.Unspecified);
+        var tarea = new Tarea("Tarea", "Desc", fechaInicio, fechaCierre, 1, 7);
+
+        _currentUserMock.Setup(u => u.UserId).Returns(7);
+        _tareaRepoMock.Setup(r => r.GetAllAsync(7, null, null, default))
+            .ReturnsAsync(new[] { tarea });
+
+        var service = CreateService();
+
+        // Act
+        var result = (await service.GetAllAsync()).Single();
+
+        // Assert
+        result.FechaInicio.Should().Be(fechaInicio);
+        result.FechaInicio.Kind.Should().Be(DateTimeKind.Utc);
+        result.FechaCierre.Kind.Should().Be(DateTimeKind.Utc);
+    }
 }

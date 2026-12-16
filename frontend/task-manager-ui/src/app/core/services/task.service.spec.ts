@@ -99,4 +99,29 @@ describe('TaskService', () => {
     expect(req.request.body.estado).toBe(EstadoTarea.Pendiente);
     req.flush(createdItem);
   });
+
+  it('should interpret task dates without a timezone as UTC', () => {
+    let receivedTask: TaskItem | undefined;
+
+    service.loadAll().subscribe(tasks => (receivedTask = tasks[0]));
+
+    const req = httpMock.expectOne('http://localhost:5000/api/tasks');
+    req.flush([
+      {
+        id: 1,
+        titulo: 'Tarea',
+        descripcion: '',
+        fechaInicio: '2026-12-16T21:00:00',
+        fechaCierre: '2026-12-18T21:00:00',
+        estado: EstadoTarea.Pendiente,
+        estadoDescripcion: 'Pendiente',
+        categoriaId: 1,
+        usuarioId: 1,
+        createdAt: '2026-12-16T21:00:00',
+      },
+    ]);
+
+    expect(receivedTask?.fechaInicio).toBe('2026-12-16T21:00:00Z');
+    expect(receivedTask?.fechaCierre).toBe('2026-12-18T21:00:00Z');
+  });
 });
